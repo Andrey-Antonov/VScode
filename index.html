@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Science WCA — Hiring team</title>
+    <style>
+        :root {
+            --bg: #f7f8ff;
+            --surface: #ffffff;
+            --surface-strong: #e8eefc;
+            --text: #142333;
+            --muted: #5f6b7d;
+            --accent: #1f6aed;
+            --accent-strong: #0b4bbd;
+            --border: #d9e1f4;
+            --shadow: 0 20px 50px rgba(17, 44, 97, 0.08);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f7f8ff 0%, #edf2ff 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 380px;
+            background: radial-gradient(circle at top left, rgba(31, 106, 237, 0.14), transparent 24%),
+                        radial-gradient(circle at top right, rgba(15, 123, 217, 0.12), transparent 30%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 36px 24px 56px;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 28px;
+            align-items: center;
+            padding: 40px 36px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(237,244,255,0.95));
+            border: 1px solid rgba(31, 106, 237, 0.14);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+        .hero-text {
+            max-width: 620px;
+        }
+        .hero h1 {
+            margin: 0 0 18px;
+            font-size: clamp(2.5rem, 3.5vw, 4.4rem);
+            line-height: 1.02;
+        }
+        .hero p {
+            margin: 0 0 24px;
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 620px;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .button-primary,
+        .button-secondary {
+            padding: 14px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .button-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 16px 30px rgba(31, 106, 237, 0.18);
+        }
+        .button-secondary {
+            background: rgba(31, 106, 237, 0.08);
+            color: var(--accent-strong);
+        }
+        .hero-visual {
+            min-height: 320px;
+            border-radius: 28px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #eaf2ff 0%, #ffffff 100%);
+            border: 1px solid rgba(31, 106, 237, 0.16);
+        }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at top left, rgba(31, 106, 237, 0.16), transparent 18%),
+                              radial-gradient(circle at 60% 30%, rgba(38, 172, 255, 0.12), transparent 18%);
+        }
+        .hero-visual .panel {
+            position: absolute;
+            inset: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .panel-card {
+            border-radius: 22px;
+            padding: 18px;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 10px 24px rgba(17, 44, 97, 0.08);
+        }
+        .panel-card h3 {
+            margin: 0 0 10px;
+            font-size: 1rem;
+        }
+        .panel-card p {
+            margin: 0;
+            color: #42506f;
+            font-size: 0.95rem;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .section-title::before {
+            content: '';
+            width: 46px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 999px;
+        }
+        .section-title h2 {
+            margin: 0;
+            font-size: 1.55rem;
+        }
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        @media (max-width: 980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-visual {
+                min-height: 260px;
+            }
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.55rem;
+        }
+        .card p,
+        .card ul,
+        .card ol,
+        .card table {
+            margin: 0;
+        }
+        .card small {
+            color: var(--muted);
+        }
+        .card ul,
+        .card ol {
+            margin-top: 18px;
+            padding-left: 22px;
+        }
+        .card li {
+            margin-bottom: 12px;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 14px;
+            background: #eef4ff;
+            border-radius: 999px;
+            color: var(--accent-strong);
+            font-size: 0.92rem;
+            margin: 6px 8px 6px 0;
+        }
+        .stats {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .stat-card {
+            background: #f5f8ff;
+            padding: 24px;
+            border-radius: 22px;
+            border: 1px solid rgba(31, 106, 237, 0.12);
+        }
+        .stat-card strong {
+            display: block;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--accent-strong);
+        }
+        .stat-card p {
+            margin: 0;
+            color: #4d5e7b;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .process-step {
+            padding: 22px 24px;
+            border-radius: 24px;
+            background: #f7f9ff;
+            border: 1px solid rgba(31, 106, 237, 0.12);
+            min-height: 150px;
+        }
+        .process-step h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+        .process-step p {
+            margin: 12px 0 0;
+            color: #4d5e7b;
+        }
+        .case-card {
+            display: grid;
+            gap: 14px;
+            border-radius: 26px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 100%);
+            border: 1px solid rgba(31, 106, 237, 0.12);
+            box-shadow: 0 24px 40px rgba(17, 44, 97, 0.08);
+        }
+        .case-card .visual {
+            height: 140px;
+            background: linear-gradient(135deg, #2f6aed 0%, #7aa3ff 100%);
+        }
+        .case-card .case-body {
+            padding: 24px;
+        }
+        .case-card h3 {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+        }
+        .case-card p {
+            margin: 0;
+            color: #4d5e7b;
+        }
+        .case-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .case-tag {
+            background: rgba(31, 106, 237, 0.08);
+            color: var(--accent-strong);
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 0.84rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 46px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        @media (max-width: 980px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .process-grid,
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="hero-text">
+                <div class="section-title"><h2>Life Science Hiring в WCA</h2></div>
+                <h1>Новая страница для HR: понятный процесс найма и ключевые профили</h1>
+                <p>Страница создана по образцу красивой внешней вёрстки и адаптирована под внутреннюю Confluence-информацию. Здесь удобно смотреть требования, этапы, роли и ресурсы.</p>
+                <div class="hero-buttons">
+                    <a class="button-primary" href="#process">Этапы</a>
+                    <a class="button-secondary" href="#contacts">Контакты</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="panel">
+                    <div class="panel-card">
+                        <h3>Профили найма</h3>
+                        <p>Scientific Informatics и Python for Life Science — два разных пути, важные для WCA/Serbia команды.</p>
+                    </div>
+                    <div class="panel-card">
+                        <h3>Ключевой принцип</h3>
+                        <p>На GI спрашиваем non-scientific CV и определяем индустрию как Biotech / Life Sciences / Healthcare.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-title"><h2>Recognition</h2></div>
+            <p style="margin: 0 0 24px; color: var(--muted); font-size: 1rem; line-height: 1.75;">The EPAM team's solutions have gained multiple recognition from the professional community. We have been honored as winners at Bio-IT World, a specialized conference and exhibition showcasing various analytical innovations and technologies at the intersection of drug development, clinical research, healthcare, and informatics. In 2018, EPAM was awarded for creating an open platform for automated diagnostics of rare diseases. In 2020, we received recognition for our solution in collecting, storing, and managing data for Lilly, a leading pharmaceutical company. Additionally, Microsoft awarded EPAM in 2020 for developing a solution that engages patients in clinical trials through social networks and media.</p>
+            <div class="logos" style="justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+                <div class="logo">Bayer</div>
+                <div class="logo">Janssen</div>
+                <div class="logo">Merck</div>
+                <div class="logo">AstraZeneca</div>
+                <div class="logo">GSK</div>
+                <div class="logo">Boehringer Ingelheim</div>
+                <div class="logo">Astellas</div>
+                <div class="logo">Amgen</div>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top: 24px;">
+            <div class="section-title"><h2>Основные направления Life Science</h2></div>
+            <div class="badge-row">
+                <span class="chip">Genomics</span>
+                <span class="chip">Molecular biology</span>
+                <span class="chip">Biochemistry</span>
+                <span class="chip">Bioinformatics</span>
+                <span class="chip">Cheminformatics</span>
+                <span class="chip">Pharmacology</span>
+                <span class="chip">Immunology</span>
+                <span class="chip">Virology</span>
+                <span class="chip">Neuroscience</span>
+                <span class="chip">Biotechnology</span>
+                <span class="chip">Physiology</span>
+            </div>
+        </section>
+
+        <section class="grid grid-2" style="margin-top: 24px;">
+            <section class="card">
+                <h2>Scientific Informatics</h2>
+                <p>Профиль объединяет глубокую предметную экспертизу и инженерные навыки. Кандидат понимает биологию, химию, геномику или фармацевтику и строит масштабируемые решения.</p>
+                <ul>
+                    <li>Доменная экспертиза в Life Science</li>
+                    <li>Познание bioinformatics / cheminformatics</li>
+                    <li>Способность работать с научными данными и workflow</li>
+                </ul>
+            </section>
+            <section class="card">
+                <h2>Python for Life Science</h2>
+                <p>Это сильные инженерные кандидаты, которые работают в Life Science среде. Их основная ценность — delivery production-ready решений.</p>
+                <ul>
+                    <li>Python / REST / SQL / CI-CD</li>
+                    <li>Опыт работы с продуктами научной аналитики</li>
+                    <li>Любая Life Science практика как контекст</li>
+                </ul>
+            </section>
+        </section>
+
+        <section id="process" class="card" style="margin-top: 24px;">
+            <div class="section-title"><h2>Процесс найма для SI ролей</h2></div>
+            <div class="grid process-grid">
+                <div class="process-step">
+                    <h3>General Interview</h3>
+                    <p>Рекрутер проводит по региональному шаблону, просит non-scientific CV и уточняет отрасль Biotech / Life Sciences / Healthcare.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Python Technical Test</h3>
+                    <p>Обязательно для Junior / Level 1. Для Middle+ отправляется, если есть сомнения в уровне coding.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Hiring Manager Review</h3>
+                    <p>Практика рассматривает профиль в течение 2 рабочих дней и рекомендует следующую стадию.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Technical Interview</h3>
+                    <p>Глубокий TI по коду и домену. Mariia Lomovskaya координирует подбор интервьюеров.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Manager Interview</h3>
+                    <p>После положительного TI назначаются слоты для менеджерского интервью.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Staffing & Offer</h3>
+                    <p>Профиль передается Staffing Specialist Kseniia Sedelkina для финальной офферной стадии.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top: 24px;">
+            <div class="section-title"><h2>Red flags на GI</h2></div>
+            <ul>
+                <li><strong>Notebook-only Python</strong> — кандидат не работает с Git, тестами и деплоем.</li>
+                <li><strong>AI dependency</strong> — кандидат полагается на генераторы кода без понимания логики.</li>
+                <li><strong>Science-only mindset</strong> — интерес только к академическим задачам, а не к построению решений.</li>
+            </ul>
+        </section>
+
+        <section id="contacts" class="card" style="margin-top: 24px;">
+            <div class="section-title"><h2>Ключевые контакты</h2></div>
+            <div class="grid grid-2">
+                <div>
+                    <h3>Руководящие лица</h3>
+                    <ul>
+                        <li><strong>Practice Owner / Head:</strong> Igor Printsev</li>
+                        <li><strong>Practice Leads / Hiring Managers:</strong> Milica Matović, Anton Kukushin</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Координация и staffing</h3>
+                    <ul>
+                        <li><strong>Staffing Lead:</strong> Kseniia Sedelkina</li>
+                        <li><strong>Interview Coordinator:</strong> Mariia Lomovskaya</li>
+                        <li><strong>Regional TA Lead:</strong> Daria Chernysheva</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="note">
+                Кандидатская воронка должна рассматриваться Milica, Anton и Mariia; Mariia ведёт координацию интервью.
+            </div>
+        </section>
+
+        <section class="card" style="margin-top: 24px;">
+            <div class="section-title"><h2>Ресурсы и пуллы</h2></div>
+            <p>Рекомендуем использовать эти ссылки в документации и в задаче рекрутера.</p>
+            <div class="chip">GI template for Scientific Informatics</div>
+            <div class="chip">Planner — Bioinformatics Hiring Tracking Board</div>
+            <div class="chip">Special Life Science / Python pools</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Пулл</th>
+                            <th>Регион</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><a href="https://staffing.epam.com/pools/944759874/candidates" target="_blank">PC-TR-BIOPYT</a></td><td>Turkey</td></tr>
+                        <tr><td><a href="https://staffing.epam.com/pools/688154253/candidates" target="_blank">PC-AM-BIOPYT</a></td><td>Armenia</td></tr>
+                        <tr><td><a href="https://staffing.epam.com/pools/688153830/candidates" target="_blank">PC-GE-BIOPYT</a></td><td>Georgia</td></tr>
+                        <tr><td><a href="https://staffing.epam.com/pools/688150482/candidates" target="_blank">PC-LT-BIOPYT</a></td><td>Lithuania</td></tr>
+                        <tr><td><a href="https://staffing.epam.com/pools/688154960/candidates" target="_blank">PC-KZ-BIOPYT</a></td><td>Kazakhstan</td></tr>
+                        <tr><td><a href="https://staffing.epam.com/pools/688155374/candidates" target="_blank">PC-KG-BIOPYT</a></td><td>Kyrgyzstan</td></tr>
+                        <tr><td><a href="https://staffing.epam.com/pools/688156349/candidates" target="_blank">PC-UZ-BIOPYT</a></td><td>Uzbekistan</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="footer">
+            <p>Готово — адаптируйте и вставляйте в Confluence как страницу со стильным и понятным макетом.</p>
+        </div>
+    </main>
+</body>
+</html>
